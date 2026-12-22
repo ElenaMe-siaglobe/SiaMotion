@@ -42,3 +42,7 @@ Desktop.ini
 # Документация не отдаётся в GitHub.
 docs/
 **/docs/
+
+# HANDOFF.md — внутренний документ, на GitHub не заливается (передача смены).
+HANDOFF.md
+**/HANDOFF.md
