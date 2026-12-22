@@ -1,0 +1,20 @@
+<!-- MIT License · Copyright (c) 2026 Elena Me · SiaMotion.Webp (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-XML-PROJECT -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>SiaMotion.Webp</RootNamespace>
+    <AssemblyName>SiaMotion.Webp</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SimdSkia" Version="0.1.16" />
+    <PackageReference Include="Sdcb.SimdCodecs.Webp" Version="2.1.0" />
+  </ItemGroup>
+
+</Project>

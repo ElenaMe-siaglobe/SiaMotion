@@ -1,0 +1,9 @@
+{
+  "port": 48847,
+  "theme": "luma-1",
+  "language": "ru",
+  "font_size": 20,
+  "zoom": 1,
+  "start_in_tray": false,
+  "open_maximized": false
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "sia.showcase/1",
+  "id": "SiaMotion",
+  "lang": "zh",
+  "title": "SiaMotion — 将窗口录制为动画 WebP",
+  "summary": "在标准 №2 的外壳中把所选窗口的客户区录制为真正的动画 WebP：自有主题标题栏、三种语言（RU/EN/ZH）、四套主题（LUMA-1、VECTRA-9、KIBER-7、QUBIT-11）、3 px 强调色外框、规范页脚和非模态设置窗口。网站预设 1920/1600/1280/1080/960 px，帧率、时长和画质各不相同；不大于上限的窗口按 1:1 录制。",
+  "description": [
+    {
+      "title": "这是什么",
+      "text": "SiaMotion 把所选窗口的客户区录制为动画 WebP。主窗口就是操作台：选择窗口和预设、显示实际输出尺寸和 1:1 标记、录制按钮、帧数/时间/上次文件，以及 FPS、宽度、高度、自动保存、热键和文件夹输入框。外壳设置位于单独的模态外窗口中。"
+    },
+    {
+      "title": "标准 №2：语言与主题",
+      "text": "三种语言 — RU、EN、ZH：在标题栏或设置中切换即可实时更新所有标签、提示、预设、状态、托盘项和 API 错误。四套主题：LUMA-1（温暖明亮）、VECTRA-9（深色太空 HUD 控制台，每张卡片都有发光角括号，圆角为零）、KIBER-7（明亮课堂）和 QUBIT-11（深蓝工程）。颜色、几何、字体和粗细全部取自 themes/*.json。"
+    },
+    {
+      "title": "外壳",
+      "text": "用自有标题栏代替系统标题栏：左侧为徽标、名称和副标题，中间为 RU/EN/ZH 与四套主题切换，右侧为更新图标、设置齿轮（仅图标，带提示）以及最小化 → 最大化/还原 → 关闭按钮。主窗体为直角矩形，四边均有活动主题的 3 px 强调色外框。页脚：“SiaGlobe © 2026 · 网站：https://siaplc.ru · 开发者：Elena Me · https://vk.ru/siaplc · 许可证：MIT”、管道指示器和来自 exe 的版本号。"
+    },
+    {
+      "title": "1:1 尺寸与全屏",
+      "text": "网站预设限制最大宽度，高度随窗口比例。宽度不超过上限的窗口按原始 1:1 尺寸捕获，不放大，优化时也不会再次缩小。较大的窗口会按比例缩小到上限。全屏录制请选择“全屏 · 1:1 · 按窗口原尺寸”：宽度和高度直接取自最大化的窗口。"
+    },
+    {
+      "title": "WebP 动画",
+      "text": "画面帧由 WebpAnimationEncoder 编码：文件中包含真正的 RIFF/WEBP、ANIM 和 ANMF 块及毫秒级延迟。时间戳在捕获时、压缩前记录，因此即使编码较慢，实际节奏也不会失真。每次新录制都以本地日期和时间命名，例如 2026-12-22_18-01-07.webp；已有文件不会被覆盖。"
+    },
+    {
+      "title": "设置与命名管道",
+      "text": "940×712 的设置窗口：“常规参数”、“显示”（两个 Slider.aged 滑块并排 — 字号 14–32 px、缩放 80–140 %）、“快捷方式与托盘”（两个复选框并排）、“关于与开发者”。命名管道 \\\\.\\pipe\\sia.motion 接收单行 JSON 命令：version、theme、language、settings、screenshot 等。"
+    }
+  ],
+  "features": [
+    {
+      "title": "三种语言",
+      "text": "RU/EN/ZH，来自 lang/*.json；所有标签、提示、预设、托盘项和状态无需重启即可实时切换。"
+    },
+    {
+      "title": "四套主题",
+      "text": "LUMA-1、VECTRA-9、KIBER-7、QUBIT-11，来自 themes/*.json：配色、几何、字体。VECTRA-9 是 HUD 控制台，每张卡片都有发光角括号。"
+    },
+    {
+      "title": "自有标题栏与外框",
+      "text": "左侧徽标、名称、副标题；中间语言与主题；右侧更新、设置与系统按钮；直角窗体配 3 px 强调色外框。"
+    },
+    {
+      "title": "真正的动画 WebP",
+      "text": "ANIM/ANMF 帧具有准确的毫秒延迟、无限循环和 VP8 压缩；时间戳在编码前记录。"
+    },
+    {
+      "title": "1:1 网站预设",
+      "text": "最大宽度 1920、1600、1280、1080 或 960 px；高度随窗口比例。较小的窗口绝不放大。"
+    },
+    {
+      "title": "全屏 · 1:1 · 按窗口原尺寸",
+      "text": "15 FPS，画质 90，宽高等于客户区，不缩放、不自动停止。"
+    },
+    {
+      "title": "非模态设置",
+      "text": "独立窗口，宽卡片、Slider.aged 滑块、复选框，主题和语言实时切换；高度随缩放变化。"
+    },
+    {
+      "title": "管道、托盘与热键",
+      "text": "\\\\.\\pipe\\sia.motion（version、theme、language、settings、screenshot）、本地化托盘、Ctrl+Alt+M 和本地 HTTP API。"
+    }
+  ],
+  "themes": [
+    {
+      "id": "luma-1",
+      "title": "LUMA-1",
+      "preview": "preview-luma-1.webp",
+      "screen": "screen-luma-1.png"
+    },
+    {
+      "id": "vectra-9",
+      "title": "VECTRA-9",
+      "preview": "preview-vectra-9.webp",
+      "screen": "screen-vectra-9.png"
+    },
+    {
+      "id": "kiber-7",
+      "title": "KIBER-7",
+      "preview": "preview-kiber-7.webp",
+      "screen": "screen-kiber-7.png"
+    },
+    {
+      "id": "qubit-11",
+      "title": "QUBIT-11",
+      "preview": "preview-qubit-11.webp",
+      "screen": "screen-qubit-11.png"
+    }
+  ]
+}

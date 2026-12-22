@@ -1,0 +1,32 @@
+{
+  "schema": "sia.motion.theme/1",
+  "id": "kiber-7",
+  "display_name": "KIBER-7",
+  "order": 30,
+  "aliases": [],
+  "hud": false,
+  "colors": {
+    "bg": "#F4F7FB", "panel": "#FFFFFF", "panel_alt": "#EAF2FD", "slider_track": "#EAF2FD",
+    "line": "#D9E4F2", "line_strong": "#B9CCE4", "border_block": "#819CBA",
+    "text": "#1F2A3A", "muted": "#5C6F88", "accent": "#2F80ED", "accent_hover": "#2469C9",
+    "accent_soft": "#E8F1FD", "accent_text": "#FFFFFF", "blue": "#2F80ED",
+    "green": "#27AE60", "green_soft": "#E6F6EE", "warn": "#B86E00", "alarm": "#D64545",
+    "alarm_soft": "#FDECEC", "channel_local_bg": "#06D6A0", "channel_local_fg": "#043D31",
+    "channel_paid_bg": "#FF9F1C", "channel_paid_fg": "#3B1700", "channel_idle_bg": "#DCE5F0",
+    "channel_idle_fg": "#42546B", "header": "#FFFFFF", "header_text": "#1F2A3A",
+    "input_bg": "#F8FAFD", "selection": "#552F80ED", "grid_line": "#DCE5F0",
+    "primary_bg": "#2F80ED", "primary_fg": "#FFFFFF", "primary_border": "#2F80ED",
+    "primary_hover_bg": "#2469C9", "primary_hover_border": "#2469C9", "logo_fg": "#FFFFFF",
+    "card_shadow": "#1F2F80ED"
+  },
+  "fonts": { "monospace": "Cascadia Mono, Consolas, Segoe UI", "ui": "Segoe UI" },
+  "geometry": {
+    "card_radius": 16, "button_radius": 12, "card_border_thickness": 1.5,
+    "window_border_thickness": 1.5, "grid_step": 24, "slider_track_thickness": 16, "slider_thumb_size": 28
+  },
+  "labels": {
+    "ru": { "header_subtitle": "запись окна · анимированный WebP", "theme_tooltip": "KIBER-7 — светлая учебная тема" },
+    "en": { "header_subtitle": "window capture · animated WebP", "theme_tooltip": "KIBER-7 — bright classroom theme" },
+    "zh": { "header_subtitle": "窗口录制 · 动画 WebP", "theme_tooltip": "KIBER-7 — 明亮课堂主题" }
+  }
+}

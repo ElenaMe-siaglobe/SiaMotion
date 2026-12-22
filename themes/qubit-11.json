@@ -1,0 +1,32 @@
+{
+  "schema": "sia.motion.theme/1",
+  "id": "qubit-11",
+  "display_name": "QUBIT-11",
+  "order": 40,
+  "aliases": [],
+  "hud": false,
+  "colors": {
+    "bg": "#0B1627", "panel": "#101F36", "panel_alt": "#0D1A2E", "slider_track": "#263C5A",
+    "line": "#1C304B", "line_strong": "#2A4568", "border_block": "#3D5F8C",
+    "text": "#E4EEFB", "muted": "#90A8C7", "accent": "#2F7BFF", "accent_hover": "#5A9BFF",
+    "accent_soft": "#12335C", "accent_text": "#7BBCFF", "blue": "#4F8CFF",
+    "green": "#34D399", "green_soft": "#0F332C", "warn": "#F5B73D", "alarm": "#FF6B6B",
+    "alarm_soft": "#3A1B22", "channel_local_bg": "#34D399", "channel_local_fg": "#052E22",
+    "channel_paid_bg": "#F5B73D", "channel_paid_fg": "#332100", "channel_idle_bg": "#263C5A",
+    "channel_idle_fg": "#C7D8EF", "header": "#0E1D33", "header_text": "#E8F1FD",
+    "input_bg": "#091526", "selection": "#552F7BFF", "grid_line": "#13263F",
+    "primary_bg": "#2F7BFF", "primary_fg": "#FFFFFF", "primary_border": "#2F7BFF",
+    "primary_hover_bg": "#2566DB", "primary_hover_border": "#2566DB", "logo_fg": "#FFFFFF",
+    "card_shadow": ""
+  },
+  "fonts": { "monospace": "Cascadia Mono, Consolas, Segoe UI", "ui": "Segoe UI" },
+  "geometry": {
+    "card_radius": 10, "button_radius": 8, "card_border_thickness": 1.5,
+    "window_border_thickness": 1.5, "grid_step": 24, "slider_track_thickness": 10, "slider_thumb_size": 22
+  },
+  "labels": {
+    "ru": { "header_subtitle": "запись окна · анимированный WebP", "theme_tooltip": "QUBIT-11 — тёмная синяя инженерная тема" },
+    "en": { "header_subtitle": "window capture · animated WebP", "theme_tooltip": "QUBIT-11 — dark blue engineering theme" },
+    "zh": { "header_subtitle": "窗口录制 · 动画 WebP", "theme_tooltip": "QUBIT-11 — 深蓝工程主题" }
+  }
+}

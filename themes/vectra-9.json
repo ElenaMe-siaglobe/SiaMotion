@@ -1,0 +1,32 @@
+{
+  "schema": "sia.motion.theme/1",
+  "id": "vectra-9",
+  "display_name": "VECTRA-9",
+  "order": 20,
+  "aliases": ["space", "space hud", "space_hud"],
+  "hud": true,
+  "colors": {
+    "bg": "#070B12", "panel": "#0E1522", "panel_alt": "#0B121D", "slider_track": "#2A3B52",
+    "line": "#1E2A3A", "line_strong": "#2A3B52", "border_block": "#435C7D",
+    "text": "#D8E2F2", "muted": "#93A6BF", "accent": "#00E5FF", "accent_hover": "#38BDF8",
+    "accent_soft": "#0F2E3D", "accent_text": "#00E5FF", "blue": "#38BDF8",
+    "green": "#2EE6A6", "green_soft": "#0E2C26", "warn": "#FFC857", "alarm": "#FF5A5F",
+    "alarm_soft": "#32171B", "channel_local_bg": "#00E6A0", "channel_local_fg": "#003326",
+    "channel_paid_bg": "#FF9F43", "channel_paid_fg": "#2B1200", "channel_idle_bg": "#223247",
+    "channel_idle_fg": "#B8CAE0", "header": "#0A111C", "header_text": "#D8E2F2",
+    "input_bg": "#070B12", "selection": "#5500E5FF", "grid_line": "#101824",
+    "primary_bg": "#0F2E3D", "primary_fg": "#00E5FF", "primary_border": "#00E5FF",
+    "primary_hover_bg": "#123B4D", "primary_hover_border": "#38BDF8", "logo_fg": "#070B12",
+    "card_shadow": ""
+  },
+  "fonts": { "monospace": "Cascadia Mono, Consolas, Courier New", "ui": "Cascadia Mono, Consolas, Segoe UI" },
+  "geometry": {
+    "card_radius": 0, "button_radius": 0, "card_border_thickness": 1,
+    "window_border_thickness": 1.5, "grid_step": 24, "slider_track_thickness": 8, "slider_thumb_size": 20
+  },
+  "labels": {
+    "ru": { "header_subtitle": "запись окна · анимированный WebP", "theme_tooltip": "VECTRA-9 — тёмная космическая HUD-консоль" },
+    "en": { "header_subtitle": "window capture · animated WebP", "theme_tooltip": "VECTRA-9 — dark space HUD console" },
+    "zh": { "header_subtitle": "窗口录制 · 动画 WebP", "theme_tooltip": "VECTRA-9 — 深色太空 HUD 控制台" }
+  }
+}

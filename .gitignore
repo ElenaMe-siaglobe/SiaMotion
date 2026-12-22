@@ -1,0 +1,44 @@
+# SiaMotion — .NET 10 / C# / Avalonia
+bin/
+obj/
+publish/
+publish-debug/
+artifacts/
+TestResults/
+*.pdb
+*.user
+*.suo
+*.cache
+.vs/
+.idea/
+.vscode/
+
+# Built binaries and bundled native libraries (produced by SiaPublish)
+*.exe
+*.dll
+*.nupkg
+
+# Local program data, recordings and logs
+*.log
+build.json
+appsettings.json
+WEBP/
+GIF/
+*.raw.webp
+*.bak
+*.tmp
+_private/
+
+# Debug screenshots and temporary captures
+screenshots/
+shots/
+*.tmp.png
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Документация не отдаётся в GitHub.
+docs/
+**/docs/

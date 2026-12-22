@@ -1,0 +1,261 @@
+<!-- MIT License · Copyright (c) 2026 Elena Me · SiaMotion (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-CODE-MIT -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SiaMotion.Controls"
+        x:Class="SiaMotion.MainWindow"
+        Title="{Binding Loc[app.title]}"
+        Width="1320" Height="880" MinWidth="1080" MinHeight="680"
+        WindowStartupLocation="CenterScreen" WindowDecorations="None"
+        TransparencyLevelHint="Transparent" Background="Transparent"
+        FontFamily="{DynamicResource FlUiFont}" FontSize="15">
+
+  <Window.Styles>
+    <Style Selector="TextBlock.cardTitle">
+      <Setter Property="FontSize" Value="17"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.hint">
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlMutedBrush}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.plan">
+      <Setter Property="FontSize" Value="15.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.status">
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+  </Window.Styles>
+
+  <LayoutTransformControl x:Name="UiScaleHost">
+    <!-- Стандарт №2: главная форма прямоугольная, по периметру акцентная рамка 3 px активной темы. -->
+    <Border x:Name="WindowFrame" Background="{DynamicResource FlAccentBrush}" CornerRadius="0" Padding="3" ClipToBounds="True">
+      <Border Background="{DynamicResource FlBgBrush}" ClipToBounds="True">
+        <Grid RowDefinitions="Auto,*,Auto" Background="{DynamicResource FlBgBrush}">
+
+          <!-- Своя шапка: логотип и название, языки, четыре темы, обновление, настройки, системные кнопки. -->
+          <Border x:Name="HeaderBar" Grid.Row="0" Height="58" Background="{DynamicResource FlHeaderBrush}"
+                  BorderBrush="{DynamicResource FlLineBrush}" BorderThickness="0,0,0,1"
+                  PointerPressed="OnHeaderPointerPressed">
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="8,0,0,0">
+              <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" Margin="6,0,0,0" VerticalAlignment="Center">
+                <Border Width="32" Height="32" Background="{DynamicResource FlAccentBrush}"
+                        CornerRadius="{DynamicResource FlButtonRadius}" VerticalAlignment="Center">
+                  <Path Data="M4 8h3l1.5-2h7L17 8h3v11H4z M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"
+                        Stroke="{DynamicResource FlLogoFgBrush}" StrokeThickness="1.75" StrokeLineCap="Round" StrokeJoin="Round"
+                        Fill="Transparent" Stretch="Uniform" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="{Binding Loc[app.name]}" FontSize="19" FontWeight="Bold"
+                           Foreground="{DynamicResource FlHeaderTextBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Loc[app.subtitle]}" FontSize="14" FontWeight="SemiBold"
+                           Foreground="{DynamicResource FlHeaderTextBrush}" Opacity="0.86" VerticalAlignment="Center"/>
+              </StackPanel>
+
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Border Background="{DynamicResource FlPanelAltBrush}" BorderBrush="{DynamicResource FlLineBrush}"
+                        BorderThickness="1" CornerRadius="{DynamicResource FlButtonRadius}" Padding="4,2" VerticalAlignment="Center">
+                  <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button x:Name="LangRuButton" Classes="langBtn" Content="RU" Tag="ru" Click="OnLangClick" ToolTip.Tip="{Binding Loc[lang.ru_tip]}"/>
+                    <Button x:Name="LangEnButton" Classes="langBtn" Content="EN" Tag="en" Click="OnLangClick" ToolTip.Tip="{Binding Loc[lang.en_tip]}"/>
+                    <Button x:Name="LangZhButton" Classes="langBtn" Content="ZH" Tag="zh" Click="OnLangClick" ToolTip.Tip="{Binding Loc[lang.zh_tip]}"/>
+                  </StackPanel>
+                </Border>
+                <Border Width="1" Height="24" Background="{DynamicResource FlLineBrush}" Margin="4,0" VerticalAlignment="Center"/>
+                <Button x:Name="ThemeLumaButton" Classes="themeBtn" Tag="luma-1" Click="OnThemeClick" ToolTip.Tip="{Binding Loc[theme.luma_tip]}"/>
+                <Button x:Name="ThemeVectraButton" Classes="themeBtn" Tag="vectra-9" Click="OnThemeClick" ToolTip.Tip="{Binding Loc[theme.vectra_tip]}"/>
+                <Button x:Name="ThemeKiberButton" Classes="themeBtn" Tag="kiber-7" Click="OnThemeClick" ToolTip.Tip="{Binding Loc[theme.kiber_tip]}"/>
+                <Button x:Name="ThemeQubitButton" Classes="themeBtn" Tag="qubit-11" Click="OnThemeClick" ToolTip.Tip="{Binding Loc[theme.qubit_tip]}"/>
+              </StackPanel>
+
+              <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="0" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <Button Classes="headerIcon" Click="OnUpdateClick" ToolTip.Tip="{Binding Loc[header.update_tip]}" VerticalAlignment="Center">
+                  <Viewbox Width="24" Height="24"><Canvas Width="24" Height="24">
+                    <Path Data="M21 12a9 9 0 1 1-2.64-6.36L21 8 M21 3v5h-5" Stroke="{DynamicResource FlHeaderTextBrush}"
+                          StrokeThickness="1.75" StrokeLineCap="Round" StrokeJoin="Round" Fill="Transparent"/>
+                  </Canvas></Viewbox>
+                </Button>
+                <Button Classes="headerIcon" Click="OnSettingsClick" ToolTip.Tip="{Binding Loc[header.settings_tip]}" VerticalAlignment="Center" Margin="0,0,10,0">
+                  <Viewbox Width="24" Height="24"><Canvas Width="24" Height="24">
+                    <Path Data="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+                          Stroke="{DynamicResource FlHeaderTextBrush}" StrokeThickness="1.75" StrokeLineCap="Round" StrokeJoin="Round" Fill="Transparent"/>
+                  </Canvas></Viewbox>
+                </Button>
+                <Button Classes="sysBtn" Click="OnMinimizeClick" ToolTip.Tip="{Binding Loc[window.minimize]}">
+                  <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24">
+                    <Path Data="M5 18h14" Stroke="{DynamicResource FlHeaderTextBrush}" StrokeThickness="1.75" StrokeLineCap="Round" StrokeJoin="Round" Fill="Transparent"/>
+                  </Canvas></Viewbox>
+                </Button>
+                <Button Classes="sysBtn" Click="OnMaximizeClick" ToolTip.Tip="{Binding Loc[window.maximize]}">
+                  <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24">
+                    <Path x:Name="MaxIcon" Data="M5 5h14v14H5z" Stroke="{DynamicResource FlHeaderTextBrush}" StrokeThickness="1.75" StrokeLineCap="Round" StrokeJoin="Round" Fill="Transparent"/>
+                  </Canvas></Viewbox>
+                </Button>
+                <Button Classes="sysBtn close" Click="OnCloseClick" ToolTip.Tip="{Binding Loc[window.close]}">
+                  <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24">
+                    <Path Data="M6 6l12 12 M18 6L6 18" Stroke="{DynamicResource FlHeaderTextBrush}" StrokeThickness="1.75" StrokeLineCap="Round" StrokeJoin="Round" Fill="Transparent"/>
+                  </Canvas></Viewbox>
+                </Button>
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <!-- Содержимое: широкие карточки темы в один столбец. -->
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="16,10,16,12" Spacing="10">
+
+              <controls:ThemeCard Classes="card" Padding="16,10,16,12">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="cardTitle" Text="{Binding Loc[main.window_preset]}"/>
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0" Spacing="4">
+                      <TextBlock Classes="label" Text="{Binding Loc[main.target_window]}"/>
+                      <ComboBox x:Name="WindowCombo" ItemsSource="{Binding Windows}" SelectedItem="{Binding SelectedWindow, Mode=TwoWay}"
+                                HorizontalAlignment="Stretch" PlaceholderText="{Binding Loc[main.window_placeholder]}">
+                        <ComboBox.ItemTemplate>
+                          <DataTemplate>
+                            <TextBlock Text="{Binding Display}" TextTrimming="CharacterEllipsis"/>
+                          </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                      </ComboBox>
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="ghost" Click="OnRefreshWindowsClick" VerticalAlignment="Bottom" Padding="14,8">
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Viewbox Width="18" Height="18"><Canvas Width="24" Height="24">
+                          <Path Data="M21 12a9 9 0 1 1-2.64-6.36L21 8 M21 3v5h-5" Stroke="{DynamicResource FlTextBrush}"
+                                StrokeThickness="1.75" StrokeLineCap="Round" StrokeJoin="Round" Fill="Transparent"/>
+                        </Canvas></Viewbox>
+                        <TextBlock Text="{Binding Loc[main.refresh]}" VerticalAlignment="Center"/>
+                      </StackPanel>
+                    </Button>
+                  </Grid>
+                  <TextBlock x:Name="WindowInfoText" Classes="hint"/>
+
+                  <Border Height="1" Background="{DynamicResource FlLineBrush}"/>
+
+                  <StackPanel Spacing="4">
+                    <TextBlock Classes="label" Text="{Binding Loc[main.preset]}"/>
+                    <ComboBox x:Name="PresetCombo" ItemsSource="{Binding Presets}" SelectedItem="{Binding SelectedPreset, Mode=TwoWay}"
+                              HorizontalAlignment="Stretch">
+                      <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                          <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                        </DataTemplate>
+                      </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="{Binding SelectedPreset.Purpose}" Classes="hint" Margin="0,2,0,0"/>
+                  </StackPanel>
+
+                  <Border Background="{DynamicResource FlPanelAltBrush}" BorderBrush="{DynamicResource FlLineBrush}"
+                          BorderThickness="1" CornerRadius="{DynamicResource FlButtonRadius}" Padding="12,8">
+                    <StackPanel Spacing="3">
+                      <TextBlock Classes="hint" Text="{Binding Loc[main.result_frame]}"/>
+                      <TextBlock x:Name="OutputPlanText" Classes="plan"/>
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+              </controls:ThemeCard>
+
+              <controls:ThemeCard Classes="card" Padding="16,10,16,12">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="cardTitle" Text="{Binding Loc[main.recording]}"/>
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                    <Button Grid.Column="0" x:Name="RecordButton" Classes="primary" Click="OnRecordClick"
+                            MinWidth="250" Height="48" FontSize="17"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                      <TextBlock x:Name="StatusText" Classes="status"/>
+                      <TextBlock x:Name="ProgressText" Classes="hint"/>
+                    </StackPanel>
+                  </Grid>
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <TextBlock Classes="label" Text="{Binding Loc[main.new_file]}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="NextFileText" Grid.Column="1" Classes="mono" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                  </Grid>
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Button Grid.Column="0" Classes="ghost" Click="OnOpenFolderClick" Content="{Binding Loc[main.open_folder]}"/>
+                    <TextBlock x:Name="LastSavedText" Grid.Column="1" Classes="hint" VerticalAlignment="Center"/>
+                  </Grid>
+                </StackPanel>
+              </controls:ThemeCard>
+
+              <controls:ThemeCard Classes="card" Padding="16,10,16,12">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="cardTitle" Text="{Binding Loc[main.parameters]}"/>
+                  <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="14">
+                    <StackPanel Grid.Column="0" Spacing="4">
+                      <TextBlock Classes="label" Text="{Binding Loc[main.fps]}"/>
+                      <TextBox Text="{Binding FpsText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" MaxLength="3"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="4">
+                      <TextBlock Classes="label" Text="{Binding Loc[main.width]}"/>
+                      <TextBox Text="{Binding WidthText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" MaxLength="4"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="4">
+                      <TextBlock Classes="label" Text="{Binding Loc[main.height]}"/>
+                      <TextBox Text="{Binding HeightText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" MaxLength="4"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Spacing="4">
+                      <TextBlock Classes="label" Text="{Binding Loc[main.autosave]}"/>
+                      <TextBox Text="{Binding AutoSaveText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" MaxLength="4"/>
+                    </StackPanel>
+                  </Grid>
+                  <TextBlock Classes="hint" Text="{Binding Loc[main.zero_note]}"/>
+                  <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                    <StackPanel Grid.Column="0" Spacing="4">
+                      <TextBlock Classes="label" Text="{Binding Loc[main.hotkey]}"/>
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <TextBox Grid.Column="0" Text="{Binding HotkeyText, Mode=TwoWay}" PlaceholderText="Ctrl+Alt+M"/>
+                        <Button Grid.Column="1" Classes="ghost" Content="{Binding Loc[main.apply_hotkey]}" Click="OnApplyHotkeyClick"/>
+                      </Grid>
+                      <TextBlock x:Name="HotkeyStatusText" Classes="hint"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="4">
+                      <TextBlock Classes="label" Text="{Binding Loc[main.output_folder]}"/>
+                      <TextBox Text="{Binding OutputFolder, Mode=TwoWay}" PlaceholderText="{Binding Loc[main.folder_placeholder]}"/>
+                    </StackPanel>
+                  </Grid>
+                </StackPanel>
+              </controls:ThemeCard>
+
+            </StackPanel>
+          </ScrollViewer>
+
+          <!-- Подвал: каноническая строка автора и лицензии, канал и версия. -->
+          <Border Grid.Row="2" Height="38" Background="{DynamicResource FlHeaderBrush}"
+                  BorderBrush="{DynamicResource FlLineBrush}" BorderThickness="0,1,0,0" Padding="16,0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="18">
+              <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Loc[footer.brand]}" Foreground="{DynamicResource FlHeaderTextBrush}" FontSize="13" FontWeight="Bold"/>
+                <Button Classes="link" Click="OnOpenSiteClick" Content="{Binding Loc[footer.website]}" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Loc[footer.developer]}" Foreground="{DynamicResource FlHeaderTextBrush}" FontSize="12.5"/>
+                <Button Classes="link" Click="OnOpenAuthorClick" Content="https://vk.ru/siaplc" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Loc[footer.license]}" Foreground="{DynamicResource FlHeaderTextBrush}" FontSize="12.5"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <Ellipse x:Name="PipeDot" Classes="pipeDot"/>
+                <TextBlock x:Name="PipeStatusText" FontFamily="{DynamicResource FlMonoFont}" FontSize="10.5"
+                           Foreground="{DynamicResource FlTextBrush}" VerticalAlignment="Center" TextWrapping="NoWrap"/>
+                <TextBlock x:Name="PipeCountText" FontSize="10.5" Foreground="{DynamicResource FlMutedBrush}"
+                           VerticalAlignment="Center" TextWrapping="NoWrap"/>
+                <TextBlock Text="•" FontSize="11.5" Foreground="{DynamicResource FlMutedBrush}" VerticalAlignment="Center"/>
+                <TextBlock x:Name="VersionText" Foreground="{DynamicResource FlHeaderTextBrush}"
+                           FontSize="12.5" FontWeight="Bold" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+        </Grid>
+      </Border>
+    </Border>
+  </LayoutTransformControl>
+</Window>

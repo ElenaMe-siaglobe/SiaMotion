@@ -1,0 +1,93 @@
+{
+  "schema": "sia.showcase/1",
+  "id": "SiaMotion",
+  "lang": "en",
+  "title": "SiaMotion — window recording to animated WebP",
+  "summary": "Records a window client area to real animated WebP inside the Standard No. 2 shell: own themed header, three languages (RU/EN/ZH), four themes (LUMA-1, VECTRA-9, KIBER-7, QUBIT-11), a 3 px accent frame, canonical footer and a non-modal settings window. Website presets 1920/1600/1280/1080/960 px with different FPS, duration and quality; a window no wider than the limit is recorded 1:1.",
+  "description": [
+    {
+      "title": "What it is",
+      "text": "SiaMotion records the client area of a chosen window into animated WebP. The main window is the working console: window and preset pickers, the actual frame size and a 1:1 mark, the record button, frames/time/last file, FPS, width, height, autosave, hotkey and output folder fields. Shell settings live in a separate non-modal form."
+    },
+    {
+      "title": "Standard No. 2: languages and themes",
+      "text": "Three languages — RU, EN, ZH: switching in the header or settings updates every label, tooltip, preset, status, tray item and API error live. Four themes: LUMA-1 (warm light), VECTRA-9 (dark space HUD console with corner brackets on every card and zero radii), KIBER-7 (bright classroom) and QUBIT-11 (dark blue engineering). Colours, geometry, fonts and thicknesses come only from themes/*.json."
+    },
+    {
+      "title": "Shell",
+      "text": "Own header instead of the system title bar: logo, name and subtitle, RU/EN/ZH and four-theme switchers, an update icon, a settings gear (icon only, with a tooltip) and Minimize → Maximize/Restore → Close buttons. The main form is rectangular with a 3 px accent frame of the active theme on all four sides. Footer: “SiaGlobe © 2026 · Website: https://siaplc.ru · Developer: Elena Me · https://vk.ru/siaplc · License: MIT”, the pipe indicator and the version from the exe."
+    },
+    {
+      "title": "1:1 sizes and full screen",
+      "text": "Website presets set a maximum width; the height follows the window proportions. A window no wider than the limit is captured at its native 1:1 size, without upscaling or a second downscale during optimisation. A larger window is gently reduced to the limit. For full-screen capture choose “Full screen · 1:1 · as in window”: width and height come directly from the maximized window."
+    },
+    {
+      "title": "WebP animation",
+      "text": "Frames go through WebpAnimationEncoder: the file contains real RIFF/WEBP, ANIM and ANMF chunks with millisecond delays. Timestamps are taken at capture time before encoding, so the real pace is preserved even when encoding is slow. Every new recording gets a local date-time name such as 2026-12-22_18-01-07.webp; existing files are never overwritten."
+    },
+    {
+      "title": "Settings and named pipe",
+      "text": "The 940×712 settings form: “General”, “Display” (two Slider.aged sliders in a row — font size 14–32 px and scale 80–140 %), “Shortcut and tray” (two checkboxes in a row), “About and developer”. The named pipe \\\\.\\pipe\\sia.motion accepts single-line JSON commands version, theme, language, settings, screenshot and more."
+    }
+  ],
+  "features": [
+    {
+      "title": "Three languages",
+      "text": "RU/EN/ZH via lang/*.json; every label, tooltip, preset, tray item and status switches live without a restart."
+    },
+    {
+      "title": "Four themes",
+      "text": "LUMA-1, VECTRA-9, KIBER-7, QUBIT-11 via themes/*.json: palette, geometry, fonts. VECTRA-9 is a HUD console with glowing corner brackets on every card."
+    },
+    {
+      "title": "Own header and frame",
+      "text": "Logo, name and subtitle on the left; languages and themes in the centre; update, settings and system buttons on the right; a rectangular form with a 3 px accent frame."
+    },
+    {
+      "title": "Real animated WebP",
+      "text": "ANIM/ANMF frames with accurate millisecond delays, infinite loop and VP8 compression; timestamps are taken before encoding."
+    },
+    {
+      "title": "1:1 website presets",
+      "text": "Maximum width 1920, 1600, 1280, 1080 or 960 px; height follows the window proportions. A smaller window is never upscaled."
+    },
+    {
+      "title": "Full screen · 1:1 · as in window",
+      "text": "15 FPS, quality 90, width and height equal to the client area with no scaling and no autostop."
+    },
+    {
+      "title": "Non-modal settings",
+      "text": "A separate window with wide cards, Slider.aged sliders, checkboxes, live theme and language switching; the height follows the scale."
+    },
+    {
+      "title": "Pipe, tray and hotkey",
+      "text": "\\\\.\\pipe\\sia.motion (version, theme, language, settings, screenshot), a localized tray, Ctrl+Alt+M and a local HTTP API."
+    }
+  ],
+  "themes": [
+    {
+      "id": "luma-1",
+      "title": "LUMA-1",
+      "preview": "preview-luma-1.webp",
+      "screen": "screen-luma-1.png"
+    },
+    {
+      "id": "vectra-9",
+      "title": "VECTRA-9",
+      "preview": "preview-vectra-9.webp",
+      "screen": "screen-vectra-9.png"
+    },
+    {
+      "id": "kiber-7",
+      "title": "KIBER-7",
+      "preview": "preview-kiber-7.webp",
+      "screen": "screen-kiber-7.png"
+    },
+    {
+      "id": "qubit-11",
+      "title": "QUBIT-11",
+      "preview": "preview-qubit-11.webp",
+      "screen": "screen-qubit-11.png"
+    }
+  ]
+}

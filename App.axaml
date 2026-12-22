@@ -1,0 +1,306 @@
+<!-- MIT License · Copyright (c) 2026 Elena Me · SiaMotion (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-CODE-MIT -->
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:SiaMotion.Controls"
+             x:Class="SiaMotion.App"
+             RequestedThemeVariant="Light">
+  <Application.Styles>
+    <FluentTheme />
+
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.small">
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.mono">
+      <Setter Property="FontFamily" Value="{DynamicResource FlMonoFont}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+    </Style>
+    <Style Selector="Ellipse.pipeDot">
+      <Setter Property="Width" Value="8"/>
+      <Setter Property="Height" Value="8"/>
+      <Setter Property="Fill" Value="{DynamicResource FlGreenBrush}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Ellipse.pipeDot.active">
+      <Setter Property="Fill" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="controls|ThemeCard.card">
+      <Setter Property="Fill" Value="{DynamicResource FlPanelBrush}"/>
+      <Setter Property="Stroke" Value="{DynamicResource FlLineBrush}"/>
+      <Setter Property="StrokeThickness" Value="{DynamicResource FlCardBorderThickness}"/>
+      <Setter Property="Radius" Value="{DynamicResource FlCardRadius}"/>
+      <Setter Property="Padding" Value="14,12"/>
+      <Setter Property="HudMode" Value="{DynamicResource FlHudMode}"/>
+      <Setter Property="Accent" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="ClipToBounds" Value="False"/>
+    </Style>
+
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineStrongBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource FlPanelAltBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="12,7"/>
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+    </Style>
+    <Style Selector="Button:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource FlTextBrush}"/>
+    </Style>
+    <Style Selector="Button:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF"/>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{DynamicResource FlPrimaryBgBrush}"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlPrimaryBorderBrush}"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlPrimaryHoverBgBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlPrimaryHoverBorderBrush}"/>
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF"/>
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlPrimaryHoverBgBrush}"/>
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF"/>
+    </Style>
+    <Style Selector="Button.ghost">
+      <Setter Property="Background" Value="{DynamicResource FlPanelAltBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineBrush}"/>
+    </Style>
+    <Style Selector="Button.headerIcon">
+      <Setter Property="Width" Value="38"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlHeaderTextBrush}"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.headerIcon:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlPanelAltBrush}"/>
+    </Style>
+    <Style Selector="Button.langBtn, Button.themeBtn">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlHeaderTextBrush}"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="Padding" Value="9,4"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="MinHeight" Value="30"/>
+    </Style>
+    <Style Selector="Button.langBtn:pointerover /template/ ContentPresenter, Button.themeBtn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.langBtn.active, Button.themeBtn.active">
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.langBtn.active:pointerover /template/ ContentPresenter, Button.themeBtn.active:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="TextBlock.Foreground" Value="#FFFFFF"/>
+    </Style>
+    <Style Selector="Button.sysBtn">
+      <Setter Property="Width" Value="46"/>
+      <Setter Property="Height" Value="58"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlHeaderTextBrush}"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.sysBtn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlPanelAltBrush}"/>
+    </Style>
+    <Style Selector="Button.sysBtn.close:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAlarmBrush}"/>
+    </Style>
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="MinHeight" Value="0"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="Button.link:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource FlAccentHoverBrush}"/>
+    </Style>
+
+    <Style Selector="ComboBox">
+      <Setter Property="Background" Value="{DynamicResource FlInputBgBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineStrongBrush}"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="MinHeight" Value="36"/>
+    </Style>
+    <Style Selector="ComboBox:pointerover /template/ Border#Background">
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource FlInputBgBrush}"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="{DynamicResource FlInputBgBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineStrongBrush}"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="MinHeight" Value="36"/>
+    </Style>
+    <!-- Галочка в цветах активной темы: Accent-заливка и контрастная FlLogoFgBrush галочка.
+         Форма из FlButtonRadius: LUMA-1/KIBER-7/QUBIT-11 мягкая, VECTRA-9 квадратная. -->
+    <Style Selector="CheckBox">
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent" ColumnDefinitions="Auto,*">
+            <Border Name="Box" Width="24" Height="24"
+                    CornerRadius="{DynamicResource FlButtonRadius}"
+                    BorderThickness="2"
+                    BorderBrush="{DynamicResource FlLineStrongBrush}"
+                    Background="{DynamicResource FlInputBgBrush}"
+                    VerticalAlignment="Center">
+              <Path Name="Check" Data="M 3,9 L 9,15 L 21,3"
+                    Stroke="{DynamicResource FlLogoFgBrush}" StrokeThickness="3"
+                    StrokeLineCap="Round" StrokeJoin="Round" IsVisible="False"
+                    Width="16" Height="16" Stretch="Uniform"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ContentPresenter Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="CheckBox:checked /template/ Path#Check">
+      <Setter Property="IsVisible" Value="True"/>
+    </Style>
+    <Style Selector="CheckBox:checked /template/ Border#Box">
+      <Setter Property="Background" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="CheckBox:pointerover /template/ Border#Box">
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="CheckBox:checked:pointerover /template/ Border#Box">
+      <Setter Property="Background" Value="{DynamicResource FlAccentHoverBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentHoverBrush}"/>
+    </Style>
+    <Style Selector="ToggleSwitch">
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <Style Selector="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <!-- Эталон SiaVolumeControl: собственный Slider.aged, единая ровная дорожка и крупный бегунок. -->
+    <Style Selector="Slider.aged">
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent">
+            <Border Name="TrackBg" Background="{DynamicResource FlSliderTrackBrush}"
+                    CornerRadius="{DynamicResource FlButtonRadius}"
+                    Height="{DynamicResource FlSliderTrackThick}" VerticalAlignment="Center"/>
+            <Track Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}" Orientation="{TemplateBinding Orientation}"
+                   IsDirectionReversed="{TemplateBinding IsDirectionReversed}" ClipToBounds="False">
+              <Track.DecreaseButton><RepeatButton Name="PART_DecreaseButton" Background="Transparent" BorderThickness="0" Focusable="False"/></Track.DecreaseButton>
+              <Track.Thumb>
+                <Thumb Name="PART_Thumb" Width="{DynamicResource FlSliderThumbSize}" Height="{DynamicResource FlSliderThumbSize}"
+                       Background="{DynamicResource FlAccentBrush}" BorderBrush="{DynamicResource FlPanelBrush}" BorderThickness="2"
+                       CornerRadius="{DynamicResource FlButtonRadius}">
+                  <Thumb.Template>
+                    <ControlTemplate>
+                      <Border Background="{DynamicResource FlAccentBrush}" BorderBrush="{DynamicResource FlPanelBrush}"
+                              BorderThickness="2" CornerRadius="{DynamicResource FlButtonRadius}"/>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+              <Track.IncreaseButton><RepeatButton Name="PART_IncreaseButton" Background="Transparent" BorderThickness="0" Focusable="False"/></Track.IncreaseButton>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Slider.aged[Orientation=Vertical]">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent">
+            <Border Name="TrackBg" Background="{DynamicResource FlSliderTrackBrush}"
+                    CornerRadius="{DynamicResource FlButtonRadius}"
+                    Width="{DynamicResource FlSliderTrackThick}" HorizontalAlignment="Center" VerticalAlignment="Stretch"/>
+            <Line StartPoint="0,0" EndPoint="1,0" Stretch="Fill" VerticalAlignment="Center"
+                  Stroke="{DynamicResource FlMutedBrush}" StrokeThickness="2" StrokeDashArray="3,3" IsHitTestVisible="False" Opacity="0.55"/>
+            <Track Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}" Orientation="{TemplateBinding Orientation}"
+                   IsDirectionReversed="{TemplateBinding IsDirectionReversed}" ClipToBounds="False">
+              <Track.DecreaseButton><RepeatButton Name="PART_DecreaseButton" Background="Transparent" BorderThickness="0" Focusable="False"/></Track.DecreaseButton>
+              <Track.Thumb>
+                <Thumb Name="PART_Thumb" Width="{DynamicResource FlSliderThumbSize}" Height="{DynamicResource FlSliderThumbSize}"
+                       Background="{DynamicResource FlAccentBrush}" BorderBrush="{DynamicResource FlPanelBrush}" BorderThickness="2"
+                       CornerRadius="{DynamicResource FlButtonRadius}">
+                  <Thumb.Template>
+                    <ControlTemplate>
+                      <Border Background="{DynamicResource FlAccentBrush}" BorderBrush="{DynamicResource FlPanelBrush}"
+                              BorderThickness="2" CornerRadius="{DynamicResource FlButtonRadius}"/>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+              <Track.IncreaseButton><RepeatButton Name="PART_IncreaseButton" Background="Transparent" BorderThickness="0" Focusable="False"/></Track.IncreaseButton>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Slider.aged RepeatButton">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="Transparent"/>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+  </Application.Styles>
+</Application>
