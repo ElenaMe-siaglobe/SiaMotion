@@ -46,3 +46,6 @@ docs/
 # HANDOFF.md — внутренний документ, на GitHub не заливается (передача смены).
 HANDOFF.md
 **/HANDOFF.md
+
+# ZIP-архивы в исходниках не храним — только в GitHub Releases и Sia Store.
+*.zip
