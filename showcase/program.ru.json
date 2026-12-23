@@ -64,30 +64,36 @@
       "text": "\\\\.\\pipe\\sia.motion (version, theme, language, settings, screenshot), локализованный трей, Ctrl+Alt+M, локальный HTTP API."
     }
   ],
-  "themes": [
+  "extra_screens": [
     {
-      "id": "luma-1",
-      "title": "LUMA-1",
-      "preview": "preview-luma-1.webp",
-      "screen": "screen-luma-1.png"
+      "id": "demo-type-labels",
+      "title": "Подписи типов Да/Нет ↔ bool: записано через SiaMotion",
+      "file": "demo-type-labels.webp"
     },
     {
-      "id": "vectra-9",
-      "title": "VECTRA-9",
-      "preview": "preview-vectra-9.webp",
-      "screen": "screen-vectra-9.png"
+      "id": "demo-pages-terminals",
+      "title": "Листы и парные клеммы: переключение страниц и сигнал между листами",
+      "file": "demo-pages-terminals.webp"
     },
     {
-      "id": "kiber-7",
-      "title": "KIBER-7",
-      "preview": "preview-kiber-7.webp",
-      "screen": "screen-kiber-7.png"
+      "id": "demo-terminal-split",
+      "title": "Разделение провода на клеммы и перетаскивание плашек",
+      "file": "demo-terminal-split.webp"
     },
     {
-      "id": "qubit-11",
-      "title": "QUBIT-11",
-      "preview": "preview-qubit-11.webp",
-      "screen": "screen-qubit-11.png"
+      "id": "demo-overlap",
+      "title": "Контроль наложения блоков: подсветка и предупреждение",
+      "file": "demo-overlap.webp"
+    },
+    {
+      "id": "demo-node",
+      "title": "Сворачивание блоков в компактный узел",
+      "file": "demo-node.webp"
+    },
+    {
+      "id": "demo-simulation",
+      "title": "Живая симуляция: значения на проводах и пинах",
+      "file": "demo-simulation.webp"
     }
   ]
 }

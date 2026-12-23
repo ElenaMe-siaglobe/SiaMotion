@@ -64,30 +64,36 @@
       "text": "\\\\.\\pipe\\sia.motion（version、theme、language、settings、screenshot）、本地化托盘、Ctrl+Alt+M 和本地 HTTP API。"
     }
   ],
-  "themes": [
+  "extra_screens": [
     {
-      "id": "luma-1",
-      "title": "LUMA-1",
-      "preview": "preview-luma-1.webp",
-      "screen": "screen-luma-1.png"
+      "id": "demo-type-labels",
+      "title": "类型标注 Да/Нет ↔ bool：由 SiaMotion 录制",
+      "file": "demo-type-labels.webp"
     },
     {
-      "id": "vectra-9",
-      "title": "VECTRA-9",
-      "preview": "preview-vectra-9.webp",
-      "screen": "screen-vectra-9.png"
+      "id": "demo-pages-terminals",
+      "title": "图纸与成对端子：切换页面并传递信号",
+      "file": "demo-pages-terminals.webp"
     },
     {
-      "id": "kiber-7",
-      "title": "KIBER-7",
-      "preview": "preview-kiber-7.webp",
-      "screen": "screen-kiber-7.png"
+      "id": "demo-terminal-split",
+      "title": "将导线拆分为端子并拖动标签",
+      "file": "demo-terminal-split.webp"
     },
     {
-      "id": "qubit-11",
-      "title": "QUBIT-11",
-      "preview": "preview-qubit-11.webp",
-      "screen": "screen-qubit-11.png"
+      "id": "demo-overlap",
+      "title": "功能块重叠检查：高亮与警告",
+      "file": "demo-overlap.webp"
+    },
+    {
+      "id": "demo-node",
+      "title": "将功能块折叠为紧凑节点",
+      "file": "demo-node.webp"
+    },
+    {
+      "id": "demo-simulation",
+      "title": "实时仿真：导线和引脚上的数值",
+      "file": "demo-simulation.webp"
     }
   ]
 }

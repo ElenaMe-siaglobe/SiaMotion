@@ -64,30 +64,36 @@
       "text": "\\\\.\\pipe\\sia.motion (version, theme, language, settings, screenshot), a localized tray, Ctrl+Alt+M and a local HTTP API."
     }
   ],
-  "themes": [
+  "extra_screens": [
     {
-      "id": "luma-1",
-      "title": "LUMA-1",
-      "preview": "preview-luma-1.webp",
-      "screen": "screen-luma-1.png"
+      "id": "demo-type-labels",
+      "title": "Type labels Да/Нет ↔ bool: recorded with SiaMotion",
+      "file": "demo-type-labels.webp"
     },
     {
-      "id": "vectra-9",
-      "title": "VECTRA-9",
-      "preview": "preview-vectra-9.webp",
-      "screen": "screen-vectra-9.png"
+      "id": "demo-pages-terminals",
+      "title": "Sheets and paired terminals: switching pages and transferring the signal",
+      "file": "demo-pages-terminals.webp"
     },
     {
-      "id": "kiber-7",
-      "title": "KIBER-7",
-      "preview": "preview-kiber-7.webp",
-      "screen": "screen-kiber-7.png"
+      "id": "demo-terminal-split",
+      "title": "Splitting a wire into terminals and dragging the tags",
+      "file": "demo-terminal-split.webp"
     },
     {
-      "id": "qubit-11",
-      "title": "QUBIT-11",
-      "preview": "preview-qubit-11.webp",
-      "screen": "screen-qubit-11.png"
+      "id": "demo-overlap",
+      "title": "Block overlap control: highlighting and warning",
+      "file": "demo-overlap.webp"
+    },
+    {
+      "id": "demo-node",
+      "title": "Collapsing blocks into a compact node",
+      "file": "demo-node.webp"
+    },
+    {
+      "id": "demo-simulation",
+      "title": "Live simulation: values on wires and pins",
+      "file": "demo-simulation.webp"
     }
   ]
 }
