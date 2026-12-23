@@ -14,9 +14,9 @@
     <Product>SiaMotion</Product>
     <FileDescription>Запись клиентской области окна в анимированный WebP</FileDescription>
     <Description>Трей-утилита: выбор окна, захват клиентской области, запись анимированного WebP, пресеты и оптимизация, таймер автосохранения и горячая клавиша.</Description>
-    <Version>0.1.18</Version>
-    <FileVersion>0.1.18</FileVersion>
-    <AssemblyVersion>0.1.18</AssemblyVersion>
+    <Version>0.1.19</Version>
+    <FileVersion>0.1.19</FileVersion>
+    <AssemblyVersion>0.1.19</AssemblyVersion>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>

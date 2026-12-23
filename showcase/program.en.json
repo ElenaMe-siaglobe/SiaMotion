@@ -95,5 +95,31 @@
       "title": "Live simulation: values on wires and pins",
       "file": "demo-simulation.webp"
     }
+  ],
+  "themes": [
+    {
+      "id": "qubit-11",
+      "title": "QUBIT-11",
+      "preview": "preview-qubit-11.webp",
+      "screen": "screen-qubit-11.webp"
+    },
+    {
+      "id": "luma-1",
+      "title": "LUMA-1",
+      "preview": "preview-luma-1.webp",
+      "screen": "screen-luma-1.webp"
+    },
+    {
+      "id": "vectra-9",
+      "title": "VECTRA-9",
+      "preview": "preview-vectra-9.webp",
+      "screen": "screen-vectra-9.webp"
+    },
+    {
+      "id": "kiber-7",
+      "title": "KIBER-7",
+      "preview": "preview-kiber-7.webp",
+      "screen": "screen-kiber-7.webp"
+    }
   ]
 }
