@@ -169,6 +169,32 @@
 
               <controls:ThemeCard Classes="card" Padding="16,10,16,12">
                 <StackPanel Spacing="8">
+                  <TextBlock Classes="cardTitle" Text="{Binding Loc[main.mp4_section]}"/>
+                  <CheckBox x:Name="AutoConvertMp4Check" IsChecked="{Binding AutoConvertMp4, Mode=TwoWay}"
+                            Content="{Binding Loc[main.auto_mp4]}"/>
+                  <TextBlock Classes="hint" Text="{Binding Loc[main.auto_mp4_hint]}"/>
+                  <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                    <TextBlock Grid.Column="0" Classes="label" Text="{Binding Loc[main.audio_mp3]}" VerticalAlignment="Center"/>
+                    <TextBox Grid.Column="1" Text="{Binding AudioPath, Mode=TwoWay}"
+                             PlaceholderText="{Binding Loc[main.audio_placeholder]}"/>
+                    <Button Grid.Column="2" Classes="ghost" Click="OnPickAudioClick" Content="{Binding Loc[main.pick_audio]}"/>
+                    <Button Grid.Column="3" Classes="ghost" Click="OnClearAudioClick" Content="{Binding Loc[main.clear_audio]}"/>
+                  </Grid>
+                  <TextBlock Classes="hint" Text="{Binding Loc[main.audio_hint]}"/>
+                  <Border Height="1" Background="{DynamicResource FlLineBrush}"/>
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Button Grid.Column="0" x:Name="ConvertWebpButton" Classes="primary" Click="OnConvertWebpClick"
+                            Content="{Binding Loc[main.convert_webp]}" MinWidth="280" Height="42"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                      <TextBlock x:Name="Mp4StatusText" Classes="hint"/>
+                      <TextBlock Classes="hint" Text="{Binding Loc[main.manual_mp4_hint]}"/>
+                    </StackPanel>
+                  </Grid>
+                </StackPanel>
+              </controls:ThemeCard>
+
+              <controls:ThemeCard Classes="card" Padding="16,10,16,12">
+                <StackPanel Spacing="8">
                   <TextBlock Classes="cardTitle" Text="{Binding Loc[main.recording]}"/>
                   <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
                     <Button Grid.Column="0" x:Name="RecordButton" Classes="primary" Click="OnRecordClick"

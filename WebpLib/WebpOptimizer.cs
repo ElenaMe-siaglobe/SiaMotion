@@ -90,6 +90,10 @@ public static class WebpOptimizer
         var quality = Math.Clamp(options.Quality, 1, 100);
         var fps = options.Fps > 0 ? options.Fps : 15;
         var interval = 1000.0 / fps;
+        // Допуск на округление длительностей WebP до миллисекунд: при 30 FPS
+        // кадры приходят с шагом 33 мс вместо 33.333 мс. Без допуска optimizer
+        // считал каждый второй кадр «ещё рано» и выбрасывал половину 30-FPS записи.
+        var dueTolerance = interval * 0.25;
         var written = 0;
         long pending = 0;
         long writtenMs = 0;
@@ -121,7 +125,7 @@ public static class WebpOptimizer
             var duration = Math.Max(10, source.Frames[i].DurationMs);
             pending += duration;
             var isLast = i == last || frameStart + duration >= end;
-            var due = frameStart >= nextTime;
+            var due = frameStart + dueTolerance >= nextTime;
             if (!due && !isLast)
             {
                 continue;

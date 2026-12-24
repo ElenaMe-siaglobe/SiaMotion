@@ -12,4 +12,7 @@ public sealed record RecorderOptions(
     bool OptimizeAfter,
     WebpOptimizeOptions? Optimize,
     int Quality = WebpOptimizer.DefaultQuality,
-    bool NoUpscale = false);
+    bool NoUpscale = false,
+    bool AutoConvertMp4 = false,
+    string? AudioPath = null,
+    bool RawSpool = false);

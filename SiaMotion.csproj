@@ -14,9 +14,9 @@
     <Product>SiaMotion</Product>
     <FileDescription>Запись клиентской области окна в анимированный WebP</FileDescription>
     <Description>Трей-утилита: выбор окна, захват клиентской области, запись анимированного WebP, пресеты и оптимизация, таймер автосохранения и горячая клавиша.</Description>
-    <Version>0.1.20</Version>
-    <FileVersion>0.1.20</FileVersion>
-    <AssemblyVersion>0.1.20</AssemblyVersion>
+    <Version>0.1.21</Version>
+    <FileVersion>0.1.21</FileVersion>
+    <AssemblyVersion>0.1.21</AssemblyVersion>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -67,6 +67,7 @@
     <None Update="Assets\tray-recording.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Update="config.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="ffmpeg.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

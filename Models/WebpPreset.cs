@@ -25,6 +25,7 @@ public static class WebpPresets
     // Размер задан по ширине: высота сохраняет пропорции окна. Меньшее окно не растягивается,
     // поэтому запись окна с шириной не больше предела остаётся пиксель в пиксель.
     public static readonly WebpPreset Site = new("site", 1920, 0, 15, 30, true, 90, true);
+    public static readonly WebpPreset Smooth30 = new("smooth30", 1920, 0, 30, 30, true, 96, true);
     public static readonly WebpPreset SiteWide = new("site-1600", 1600, 0, 15, 30, true, 90, true);
     public static readonly WebpPreset SiteHd = new("site-1280", 1280, 0, 12, 20, true, 88, true);
     public static readonly WebpPreset SitePortrait = new("site-portrait", 1080, 0, 15, 30, true, 90, true);
@@ -36,7 +37,7 @@ public static class WebpPresets
 
     public static IReadOnlyList<WebpPreset> All { get; } = new[]
     {
-        Site, SiteWide, SiteHd, SitePortrait, SiteCompact, Documentation, Chat, Full, Custom,
+        Site, Smooth30, SiteWide, SiteHd, SitePortrait, SiteCompact, Documentation, Chat, Full, Custom,
     };
 
     public static WebpPreset Find(string? id) =>

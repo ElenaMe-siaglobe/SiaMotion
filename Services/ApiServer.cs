@@ -163,9 +163,11 @@ internal sealed class ApiServer : IDisposable
             {
                 var body = await ReadBodyAsync(request);
                 var title = ReadTitle(body);
+                var autoConvert = ReadBoolOption(body, "autoConvertMp4", "autoConvert", "convertMp4", "auto_convert_mp4");
+                var audioPath = ReadStringOption(body, "audioPath", "audio", "mp3", "audio_path");
                 var result = await Dispatcher.UIThread.InvokeAsync(() =>
                 {
-                    _window.StartRecording(title);
+                    _window.StartRecording(title, autoConvert, audioPath);
                     return _window.ApiErrorText;
                 });
                 var state = await Dispatcher.UIThread.InvokeAsync(() => _window.ApiState());
@@ -178,6 +180,23 @@ internal sealed class ApiServer : IDisposable
                 await Dispatcher.UIThread.InvokeAsync(() => _window.StopRecording());
                 var state = await Dispatcher.UIThread.InvokeAsync(() => _window.ApiState());
                 await WriteJsonAsync(response, 200, state);
+                return;
+            }
+
+            if (method == "POST" && (path == "/api/convert" || path == "/api/mp4" || path == "/api/mp4/convert"))
+            {
+                var body = await ReadBodyAsync(request);
+                var input = ReadStringOption(body, "input", "inputWebp", "input_webp", "webp", "file", "path") ?? string.Empty;
+                var audioPath = ReadStringOption(body, "audioPath", "audio", "audio_path", "mp3");
+                var outputPath = ReadStringOption(body, "out", "output", "outputPath", "output_path");
+                var fps = ReadIntOption(body, "fps") ?? Mp4Converter.DefaultFps;
+                var result = await Dispatcher.UIThread.InvokeAsync(() =>
+                {
+                    var output = _window.StartManualConversion(input, audioPath, outputPath, fps);
+                    return new { output, error = _window.ApiErrorText };
+                });
+                var state = await Dispatcher.UIThread.InvokeAsync(() => _window.ApiState());
+                await WriteJsonAsync(response, string.IsNullOrWhiteSpace(result.error) ? 200 : 400, state);
                 return;
             }
 
@@ -219,6 +238,70 @@ internal sealed class ApiServer : IDisposable
         {
             return null;
         }
+    }
+
+    private static string? ReadStringOption(string json, params string[] names)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return null;
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            if (document.RootElement.ValueKind != JsonValueKind.Object) return null;
+            foreach (var name in names)
+            {
+                if (!document.RootElement.TryGetProperty(name, out var value)) continue;
+                if (value.ValueKind == JsonValueKind.String) return (value.GetString() ?? string.Empty).Trim();
+                if (value.ValueKind == JsonValueKind.Null) return string.Empty;
+            }
+        }
+        catch
+        {
+            // Некорректный JSON обработается как отсутствие параметра.
+        }
+        return null;
+    }
+
+    private static bool? ReadBoolOption(string json, params string[] names)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return null;
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            if (document.RootElement.ValueKind != JsonValueKind.Object) return null;
+            foreach (var name in names)
+            {
+                if (!document.RootElement.TryGetProperty(name, out var value)) continue;
+                if (value.ValueKind == JsonValueKind.True) return true;
+                if (value.ValueKind == JsonValueKind.False) return false;
+                if (value.ValueKind == JsonValueKind.String && bool.TryParse(value.GetString(), out bool parsed)) return parsed;
+                if (value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out int number)) return number != 0;
+            }
+        }
+        catch
+        {
+            // Некорректный JSON — параметр не задан.
+        }
+        return null;
+    }
+
+    private static int? ReadIntOption(string json, string name)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return null;
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            if (document.RootElement.ValueKind == JsonValueKind.Object &&
+                document.RootElement.TryGetProperty(name, out var value) &&
+                value.TryGetInt32(out int parsed))
+            {
+                return parsed;
+            }
+        }
+        catch
+        {
+            // Некорректный JSON — параметр не задан.
+        }
+        return null;
     }
 
     private static async Task<string> ReadBodyAsync(HttpListenerRequest request)

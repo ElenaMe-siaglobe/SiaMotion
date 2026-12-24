@@ -24,4 +24,10 @@ public sealed class AppSettings
 
     /// <summary>0 — бесконечный цикл анимации WebP.</summary>
     public int LoopCount { get; set; }
+
+    /// <summary>После остановки записи автоматически собрать MP4 из исходного WebP.</summary>
+    public bool AutoConvertMp4 { get; set; }
+
+    /// <summary>Необязательный MP3 для озвучки MP4; пусто — видео без звука.</summary>
+    public string AudioPath { get; set; } = string.Empty;
 }

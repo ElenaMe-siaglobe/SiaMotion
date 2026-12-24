@@ -19,6 +19,7 @@ using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SiaMotion.Controls;
@@ -78,6 +79,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private int _targetWidth;
     private int _targetHeight;
     private bool _startedHidden;
+    private bool _autoConvertMp4;
+    private string _audioPath = string.Empty;
+    private string _mp4Path = string.Empty;
+    private int _mp4Percent;
+    private bool _isConvertingMp4;
 
     private int _pipeCommandCount;
     private int _pipeConnections;
@@ -105,6 +111,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _autoSave = Math.Clamp(_settings.AutoSaveSeconds, 0, 3600);
         _hotkeyText = string.IsNullOrWhiteSpace(_settings.Hotkey) ? DefaultHotkey : _settings.Hotkey;
         _outputFolder = string.IsNullOrWhiteSpace(_settings.OutputFolder) ? "WEBP" : _settings.OutputFolder;
+        _autoConvertMp4 = _settings.AutoConvertMp4;
+        _audioPath = _settings.AudioPath ?? string.Empty;
 
         foreach (var preset in WebpPresets.All)
         {
@@ -324,6 +332,35 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     }
 
     public string OutputFolderFull => AppConfig.ResolveOutputFolder(_outputFolder);
+
+    /// <summary>Галочка «Сразу конвертировать в MP4 после остановки записи».</summary>
+    public bool AutoConvertMp4
+    {
+        get => _autoConvertMp4;
+        set
+        {
+            if (_autoConvertMp4 == value) return;
+            _autoConvertMp4 = value;
+            _settings.AutoConvertMp4 = value;
+            _store.Save(_settings);
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>Необязательный MP3 для озвучки: используется автоконвертацией и ручной кнопкой.</summary>
+    public string AudioPath
+    {
+        get => _audioPath;
+        set
+        {
+            var next = (value ?? string.Empty).Trim();
+            if (_audioPath == next) return;
+            _audioPath = next;
+            _settings.AudioPath = next;
+            _store.Save(_settings);
+            OnPropertyChanged();
+        }
+    }
 
     private void OnPropertyChanged([CallerMemberName] string? name = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
@@ -562,6 +599,9 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _elapsed = snapshot.Elapsed;
         _targetWidth = snapshot.Width;
         _targetHeight = snapshot.Height;
+        _mp4Path = snapshot.Mp4Path;
+        _mp4Percent = snapshot.Mp4Percent;
+        _isConvertingMp4 = snapshot.IsConvertingMp4;
         if (!string.IsNullOrWhiteSpace(snapshot.OutputPath) && !snapshot.IsRecording && !snapshot.IsProcessing)
         {
             _lastSavedPath = snapshot.OutputPath;
@@ -582,12 +622,12 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         if (this.FindControl<Button>("RecordButton") is { } button)
         {
             button.IsEnabled = !_isProcessing;
-            button.Content = _isProcessing ? Loc["main.processing"] : (_isRecording ? Loc["main.stop"] : Loc["main.start"]);
+            button.Content = _isProcessing ? Loc["main.busy"] : (_isRecording ? Loc["main.stop"] : Loc["main.start"]);
         }
         if (this.FindControl<TextBlock>("StatusText") is { } status)
         {
             status.Text = _isProcessing
-                ? Loc["main.processing_state"]
+                ? (_isConvertingMp4 ? Loc.Format("main.mp4_converting_fmt", _mp4Percent) : Loc["main.processing_state"])
                 : (_isRecording
                     ? Loc["main.recording_state"]
                     : (!string.IsNullOrWhiteSpace(_error)
@@ -611,6 +651,14 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 progress.Text = text;
             }
         }
+        if (this.FindControl<TextBlock>("Mp4StatusText") is { } mp4Status)
+        {
+            mp4Status.Text = _isConvertingMp4
+                ? Loc.Format("main.mp4_converting_fmt", _mp4Percent)
+                : (!string.IsNullOrWhiteSpace(_mp4Path)
+                    ? Loc.Format("main.mp4_ready_fmt", _mp4Path)
+                    : Loc["main.mp4_idle"]);
+        }
         UpdateFileUi();
         if (_isRecording && this.FindControl<TextBlock>("NextFileText") is { } next && _recorder.Snapshot.OutputPath.Length > 0)
         {
@@ -624,8 +672,12 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         else StartRecording(null);
     }
 
-    /// <summary>Начать запись с текущим пресетом; title — необязательный заголовок окна для выбора.</summary>
-    public void StartRecording(string? title = null)
+    /// <summary>
+    /// Начать запись с текущим пресетом; title — необязательный заголовок окна.
+    /// autoConvertMp4 и audioPath — необязательные переопределения для команд ИИ;
+    /// они сразу отражаются в тех же полях, что и ручные переключатели окна.
+    /// </summary>
+    public void StartRecording(string? title = null, bool? autoConvertMp4 = null, string? audioPath = null)
     {
         if (_recorder.IsProcessing)
         {
@@ -639,6 +691,9 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             StopRecording();
             return;
         }
+
+        if (autoConvertMp4.HasValue) AutoConvertMp4 = autoConvertMp4.Value;
+        if (audioPath is not null) AudioPath = audioPath;
 
         if (!string.IsNullOrWhiteSpace(title))
         {
@@ -664,9 +719,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         {
             Directory.CreateDirectory(OutputFolderFull);
             var preset = _selectedPreset.Spec;
-            var optimize = preset.Id is not ("custom" or "full");
+            var wantMp4 = _autoConvertMp4;
+            var optimize = preset.Id is not ("custom" or "full") || wantMp4;
             var optimizeOptions = optimize
-                ? new WebpOptimizeOptions(preset.Width, preset.Fps, preset.MaxSeconds, preset.TrimIdle, preset.Quality)
+                ? new WebpOptimizeOptions(preset.Width, _fps, preset.MaxSeconds, preset.TrimIdle, preset.Quality)
                 : null;
             var options = new RecorderOptions(
                 _fps,
@@ -677,7 +733,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 optimize,
                 optimizeOptions,
                 preset.Quality,
-                preset.NoUpscale);
+                preset.NoUpscale,
+                wantMp4,
+                string.IsNullOrWhiteSpace(_audioPath) ? null : _audioPath,
+                preset.Id == "smooth30");
             var output = AppConfig.NewRecordingPath(OutputFolderFull);
             _recorder.Start(target, options, output);
             _error = string.Empty;
@@ -707,6 +766,93 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         {
             _error = exception.Message;
             Log.Error("остановка записи", exception);
+            UpdateRecordUi();
+        }
+    }
+
+    /// <summary>
+    /// Ручная конвертация выбранного .webp в .mp4 (кнопка окна, HTTP API, pipe, CLI).
+    /// audioPath = null — взять текущий AudioPath из настроек; "" — явно без звука.
+    /// Возвращает путь будущего MP4 или пустую строку при ошибке (текст в ApiErrorText).
+    /// </summary>
+    public string StartManualConversion(string inputWebp, string? audioPath = null, string? outputMp4 = null, int fps = Mp4Converter.DefaultFps)
+    {
+        _mp4Path = string.Empty;
+        _mp4Percent = 0;
+        _isConvertingMp4 = false;
+        if (_recorder.IsRecording)
+        {
+            _error = Loc["msg.mp4_stop_recording_first"];
+            UpdateRecordUi();
+            return string.Empty;
+        }
+        if (audioPath is not null) AudioPath = audioPath;
+        try
+        {
+            _error = string.Empty;
+            var output = _recorder.StartManualConversion(
+                inputWebp,
+                string.IsNullOrWhiteSpace(_audioPath) ? null : _audioPath,
+                string.IsNullOrWhiteSpace(outputMp4) ? null : outputMp4,
+                fps);
+            ApplySnapshot(_recorder.Snapshot);
+            return output;
+        }
+        catch (Exception exception)
+        {
+            _error = exception.Message;
+            Log.Error("старт конвертации MP4", exception);
+            UpdateRecordUi();
+            return string.Empty;
+        }
+    }
+
+    private async void OnPickAudioClick(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = Loc["main.pick_audio_title"],
+                AllowMultiple = false,
+                FileTypeFilter = new[]
+                {
+                    new FilePickerFileType(Loc["main.mp3_filetype"]) { Patterns = new[] { "*.mp3" } },
+                },
+            });
+            var path = files.Count > 0 ? files[0].TryGetLocalPath() : null;
+            if (!string.IsNullOrWhiteSpace(path)) AudioPath = path;
+        }
+        catch (Exception exception)
+        {
+            _error = exception.Message;
+            Log.Error("выбор MP3", exception);
+            UpdateRecordUi();
+        }
+    }
+
+    private void OnClearAudioClick(object? sender, RoutedEventArgs e) => AudioPath = string.Empty;
+
+    private async void OnConvertWebpClick(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = Loc["main.pick_webp_title"],
+                AllowMultiple = false,
+                FileTypeFilter = new[]
+                {
+                    new FilePickerFileType(Loc["main.webp_filetype"]) { Patterns = new[] { "*.webp" } },
+                },
+            });
+            var path = files.Count > 0 ? files[0].TryGetLocalPath() : null;
+            if (!string.IsNullOrWhiteSpace(path)) StartManualConversion(path);
+        }
+        catch (Exception exception)
+        {
+            _error = exception.Message;
+            Log.Error("выбор WebP для MP4", exception);
             UpdateRecordUi();
         }
     }
@@ -915,6 +1061,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             preset = _selectedPreset.Id,
             theme = ThemeManager.Current.Id,
             language = Localizer.Instance.Language,
+            autoConvertMp4 = _autoConvertMp4,
+            audioPath = _audioPath,
+            mp4Path = _mp4Path,
+            mp4Percent = _mp4Percent,
+            convertingMp4 = _isConvertingMp4,
         };
     }
 
@@ -1068,7 +1219,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             case "record_start":
             case "start":
             {
-                StartRecording(Arg(request, "window", "windowTitle", "title"));
+                StartRecording(
+                    Arg(request, "window", "windowTitle", "title"),
+                    OptionalBool(request, "autoConvertMp4", "convertMp4", "autoConvert", "auto_convert_mp4"),
+                    OptionalString(request, "audioPath", "audio", "mp3", "audio_path"));
                 return BuildPipeState();
             }
 
@@ -1123,6 +1277,34 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 return BuildPipeState();
             }
 
+            case "convert":
+            case "convert_mp4":
+            case "mp4":
+            case "make_mp4":
+            {
+                int fps = Mp4Converter.DefaultFps;
+                if (request["fps"] is JsonValue fpsValue && fpsValue.TryGetValue<int>(out int parsedFps))
+                {
+                    fps = parsedFps;
+                }
+                var output = StartManualConversion(
+                    Arg(request, "input", "inputWebp", "input_webp", "webp", "file", "path"),
+                    OptionalString(request, "audioPath", "audio", "audio_path", "mp3"),
+                    OptionalString(request, "out", "output", "outputPath", "output_path"),
+                    fps);
+                var state = BuildPipeState();
+                if (output.Length == 0)
+                {
+                    state["ok"] = false;
+                    state["error"] = _error;
+                }
+                else
+                {
+                    state["output_path"] = output;
+                }
+                return state;
+            }
+
             default:
                 return ErrorState(Loc.Format("msg.unknown_command_fmt", cmd));
         }
@@ -1166,6 +1348,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             ["window"] = _selectedWindow?.Title ?? string.Empty,
             ["windows"] = Windows.Count,
             ["preset"] = _selectedPreset.Id,
+            ["auto_convert_mp4"] = _autoConvertMp4,
+            ["audio_path"] = _audioPath,
+            ["mp4_path"] = _mp4Path,
+            ["mp4_percent"] = _mp4Percent,
+            ["converting_mp4"] = _isConvertingMp4,
             ["fps"] = _fps,
             ["width"] = _targetWidth,
             ["height"] = _targetHeight,
@@ -1238,5 +1425,32 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             return node.ToString();
         }
         return "";
+    }
+
+    private static string? OptionalString(JsonObject request, params string[] keys)
+    {
+        foreach (var key in keys)
+        {
+            if (request[key] is JsonValue value && value.TryGetValue<string>(out string? text))
+            {
+                return (text ?? string.Empty).Trim();
+            }
+        }
+        return null;
+    }
+
+    private static bool? OptionalBool(JsonObject request, params string[] keys)
+    {
+        foreach (var key in keys)
+        {
+            if (request[key] is JsonValue value)
+            {
+                if (value.TryGetValue<bool>(out bool flag)) return flag;
+                if (value.TryGetValue<string>(out string? text) &&
+                    bool.TryParse(text, out bool parsed)) return parsed;
+                if (value.TryGetValue<int>(out int number)) return number != 0;
+            }
+        }
+        return null;
     }
 }
