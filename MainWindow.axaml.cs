@@ -69,6 +69,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private bool _applyingPreset;
     private string _hotkeyText = DefaultHotkey;
     private string _outputFolder = "WEBP";
+    private bool _privateShowcase;
     private string _hotkeyStatus = string.Empty;
     private string _error = string.Empty;
     private string _lastSavedPath = string.Empty;
@@ -317,7 +318,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     public string OutputFolder
     {
-        get => _outputFolder;
+        get => _privateShowcase ? "WEBP · путь скрыт для витрины" : _outputFolder;
         set
         {
             var next = string.IsNullOrWhiteSpace(value) ? "WEBP" : value.Trim();
@@ -350,7 +351,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     /// <summary>Необязательный MP3 для озвучки: используется автоконвертацией и ручной кнопкой.</summary>
     public string AudioPath
     {
-        get => _audioPath;
+        get => _privateShowcase ? "" : _audioPath;
         set
         {
             var next = (value ?? string.Empty).Trim();
@@ -569,21 +570,44 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         if (this.FindControl<TextBlock>("NextFileText") is { } next && !_isRecording)
         {
-            try
+            if (_privateShowcase)
             {
-                next.Text = AppConfig.NewRecordingPath(OutputFolderFull);
+                next.Text = "новый файл .webp · путь скрыт для витрины";
             }
-            catch
+            else
             {
-                next.Text = OutputFolderFull;
+                try
+                {
+                    next.Text = AppConfig.NewRecordingPath(OutputFolderFull);
+                }
+                catch
+                {
+                    next.Text = OutputFolderFull;
+                }
             }
         }
         if (this.FindControl<TextBlock>("LastSavedText") is { } last)
         {
-            last.Text = string.IsNullOrWhiteSpace(_lastSavedPath)
-                ? Loc["main.no_saved"]
-                : Loc.Format("main.last_saved_fmt", _lastSavedPath);
+            last.Text = _privateShowcase
+                ? (string.IsNullOrWhiteSpace(_lastSavedPath) ? Loc["main.no_saved"] : "сохранено · путь скрыт для витрины")
+                : (string.IsNullOrWhiteSpace(_lastSavedPath)
+                    ? Loc["main.no_saved"]
+                    : Loc.Format("main.last_saved_fmt", _lastSavedPath));
         }
+    }
+
+    /// <summary>
+    /// Режим витринного кадра: скрыть из отображаемых строк личные пути/MP3, не меняя
+    /// фактические настройки записи. Для API/канала: {"cmd":"showcase_privacy","enabled":true}.
+    /// </summary>
+    public void SetShowcasePrivacy(bool enabled)
+    {
+        _privateShowcase = enabled;
+        OnPropertyChanged(nameof(AudioPath));
+        OnPropertyChanged(nameof(OutputFolder));
+        OnPropertyChanged(nameof(OutputFolderFull));
+        UpdateFileUi();
+        UpdateRecordUi();
     }
 
     // ------------------------------------------------------------------ запись
@@ -662,7 +686,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         UpdateFileUi();
         if (_isRecording && this.FindControl<TextBlock>("NextFileText") is { } next && _recorder.Snapshot.OutputPath.Length > 0)
         {
-            next.Text = _recorder.Snapshot.OutputPath;
+            next.Text = _privateShowcase ? "идёт запись · путь скрыт для витрины" : _recorder.Snapshot.OutputPath;
         }
     }
 
@@ -695,7 +719,15 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         if (autoConvertMp4.HasValue) AutoConvertMp4 = autoConvertMp4.Value;
         if (audioPath is not null) AudioPath = audioPath;
 
-        if (!string.IsNullOrWhiteSpace(title))
+        if (title is "self" or "@self" or "siamotion" or "SiaMotion")
+        {
+            var own = TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
+            if (own != IntPtr.Zero && _windows.TryGetClientSize(own, out var ownWidth, out var ownHeight))
+            {
+                SelectedWindow = new WindowTarget(own, "SiaMotion", "SiaMotion", ownWidth, ownHeight);
+            }
+        }
+        else if (!string.IsNullOrWhiteSpace(title))
         {
             var found = _windows.FindByTitle(title);
             if (found is not null) SelectedWindow = found;
@@ -744,7 +776,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             ApplySnapshot(_recorder.Snapshot);
             if (this.FindControl<TextBlock>("NextFileText") is { } next)
             {
-                next.Text = output;
+                next.Text = _privateShowcase ? "идёт запись · путь скрыт для витрины" : output;
             }
         }
         catch (Exception exception)
@@ -1216,6 +1248,14 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 return SaveScreenshot(path, target.Equals("settings", StringComparison.OrdinalIgnoreCase));
             }
 
+            case "showcase_privacy":
+            case "privacy":
+            {
+                var enabled = OptionalBool(request, "enabled", "privacy", "value") ?? true;
+                SetShowcasePrivacy(enabled);
+                return BuildPipeState();
+            }
+
             case "record_start":
             case "start":
             {
@@ -1342,6 +1382,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             ["open_maximized"] = RuntimeSettings.Current.OpenMaximized,
             ["settings_open"] = IsSettingsOpen,
             ["recording"] = _recorder.IsRecording,
+            ["privacy"] = _privateShowcase,
             ["processing"] = _recorder.IsProcessing,
             ["frames"] = snapshot.Frames,
             ["elapsed_seconds"] = (int)snapshot.Elapsed.TotalSeconds,
